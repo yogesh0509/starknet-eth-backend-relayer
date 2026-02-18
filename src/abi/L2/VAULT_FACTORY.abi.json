@@ -1,0 +1,1738 @@
+[
+  {
+    "name": "ReceiverImpl",
+    "type": "impl",
+    "interface_name": "apy::interfaces::IStarkgateMessenger::IReceiver"
+  },
+  {
+    "name": "core::integer::u256",
+    "type": "struct",
+    "members": [
+      {
+        "name": "low",
+        "type": "core::integer::u128"
+      },
+      {
+        "name": "high",
+        "type": "core::integer::u128"
+      }
+    ]
+  },
+  {
+    "name": "core::array::Span::<core::felt252>",
+    "type": "struct",
+    "members": [
+      {
+        "name": "snapshot",
+        "type": "@core::array::Array::<core::felt252>"
+      }
+    ]
+  },
+  {
+    "name": "core::bool",
+    "type": "enum",
+    "variants": [
+      {
+        "name": "False",
+        "type": "()"
+      },
+      {
+        "name": "True",
+        "type": "()"
+      }
+    ]
+  },
+  {
+    "name": "apy::interfaces::IStarkgateMessenger::IReceiver",
+    "type": "interface",
+    "items": [
+      {
+        "name": "on_receive",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "l2_token",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "depositor",
+            "type": "core::felt252"
+          },
+          {
+            "name": "message",
+            "type": "core::array::Span::<core::felt252>"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "name": "VaultFactory",
+    "type": "impl",
+    "interface_name": "apy::contracts::vault_factory::interface::IVaultFactory"
+  },
+  {
+    "name": "core::byte_array::ByteArray",
+    "type": "struct",
+    "members": [
+      {
+        "name": "data",
+        "type": "core::array::Array::<core::bytes_31::bytes31>"
+      },
+      {
+        "name": "pending_word",
+        "type": "core::felt252"
+      },
+      {
+        "name": "pending_word_len",
+        "type": "core::integer::u32"
+      }
+    ]
+  },
+  {
+    "name": "apy::contracts::vault_factory::interface::IVaultFactory",
+    "type": "interface",
+    "items": [
+      {
+        "name": "register_bridge",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "asset",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "bridge_identifier",
+            "type": "core::integer::u8"
+          },
+          {
+            "name": "bridge",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "compute_salt_for_strategy",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "asset",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "fees",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "instant_withdrawal_fees",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "instant_withdrawal_limit",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "tvl_limit",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "name",
+            "type": "core::byte_array::ByteArray"
+          },
+          {
+            "name": "symbol",
+            "type": "core::byte_array::ByteArray"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "(core::felt252, core::felt252)"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "deploy_strategy",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "asset",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "name",
+            "type": "core::byte_array::ByteArray"
+          },
+          {
+            "name": "symbol",
+            "type": "core::byte_array::ByteArray"
+          },
+          {
+            "name": "fees",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "instant_withdrawal_fees",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "instant_withdrawal_limit",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "tvl_limit",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "dust_limit",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "bridge_identifier",
+            "type": "core::integer::u8"
+          },
+          {
+            "name": "asset_bridge",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "name": "strategy_to_vault",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "relayer",
+        "type": "function",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "vault_class_hash",
+        "type": "function",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::class_hash::ClassHash"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "token_class_hash",
+        "type": "function",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::class_hash::ClassHash"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "fees_recipient",
+        "type": "function",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "emit_deposit_event",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "vault",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "caller",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "receiver",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "assets",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "shares",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "current_reserves",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "emit_claim_withdrawal_event",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "vault",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "user",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "batch_id",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "underlying_amount",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "emit_instant_withdrawal_event",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "vault",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "caller",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "receiver",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "owner",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "assets",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "shares",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "current_reserves",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "emit_request_withdrawal_event",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "vault",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "caller",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "receiver",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "owner",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "assets",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "shares",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "batch_id",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "change_vault_state",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "pause",
+            "type": "core::bool"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "upgrade_vault",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "upgrade_token",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_relayer",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "relayer_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_fees_recipient",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "new_fees_recipient",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_vault_class_hash",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "new_class_hash",
+            "type": "core::starknet::class_hash::ClassHash"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_token_class_hash",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "new_class_hash",
+            "type": "core::starknet::class_hash::ClassHash"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_allowance",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "spender",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_min_deposit_amount",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "new_amount",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_instant_withdrawal_limit",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "new_limit",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_vault_fees",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "new_fees",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "new_instant_withdrawal_fees",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_vault_tvl_limit",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "new_tvl_limit",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "set_vault_dust_limit",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "chain_id",
+            "type": "core::integer::u32"
+          },
+          {
+            "name": "strategy",
+            "type": "core::felt252"
+          },
+          {
+            "name": "new_dust_limit",
+            "type": "core::integer::u256"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "name": "AccessControlImpl",
+    "type": "impl",
+    "interface_name": "openzeppelin::access::accesscontrol::interface::IAccessControl"
+  },
+  {
+    "name": "openzeppelin::access::accesscontrol::interface::IAccessControl",
+    "type": "interface",
+    "items": [
+      {
+        "name": "has_role",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "get_role_admin",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "name": "grant_role",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "revoke_role",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "name": "renounce_role",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "name": "AssetBridgeImpl",
+    "type": "impl",
+    "interface_name": "apy::contracts::bridge::interface::IBridge"
+  },
+  {
+    "name": "apy::contracts::bridge::interface::IBridge",
+    "type": "interface",
+    "items": [
+      {
+        "name": "get_bridge",
+        "type": "function",
+        "inputs": [
+          {
+            "name": "bridge_identifier",
+            "type": "core::integer::u8"
+          },
+          {
+            "name": "asset",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      }
+    ]
+  },
+  {
+    "name": "constructor",
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "owner",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "fee_recipient",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "relayer",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "vault_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      },
+      {
+        "name": "token_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ]
+  },
+  {
+    "name": "upgrade",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "new_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "set_l1_net_asset_value",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "name": "new_value",
+        "type": "core::integer::u256"
+      },
+      {
+        "name": "underlying_deposited",
+        "type": "core::integer::u256"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "deposit_funds_to_l1",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "vault",
+        "type": "core::array::Array::<core::starknet::contract_address::ContractAddress>"
+      },
+      {
+        "name": "bridge_identifier",
+        "type": "core::integer::u8"
+      },
+      {
+        "name": "receiver",
+        "type": "core::felt252"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "unsafe_deposit_to_l1",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "amount",
+        "type": "core::integer::u256"
+      },
+      {
+        "name": "bridge_identifier",
+        "type": "core::integer::u8"
+      },
+      {
+        "name": "receiver",
+        "type": "core::felt252"
+      },
+      {
+        "name": "previous_tx_hash",
+        "type": "core::felt252"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "claim_withdrawal",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "name": "user",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "batch_id",
+        "type": "core::integer::u256"
+      },
+      {
+        "name": "shares",
+        "type": "core::integer::u256"
+      },
+      {
+        "name": "assets",
+        "type": "core::integer::u256"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "collect_fees",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "amount",
+        "type": "core::integer::u256"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "name": "withdrawal_batch_sent",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "name": "batch_id",
+        "type": "core::integer::u256"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "kind": "struct",
+    "name": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleGranted",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "role",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleRevoked",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "role",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleAdminChanged",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "role",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "previous_admin_role",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "new_admin_role",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::Event",
+    "type": "event",
+    "variants": [
+      {
+        "kind": "nested",
+        "name": "RoleGranted",
+        "type": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleGranted"
+      },
+      {
+        "kind": "nested",
+        "name": "RoleRevoked",
+        "type": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleRevoked"
+      },
+      {
+        "kind": "nested",
+        "name": "RoleAdminChanged",
+        "type": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::RoleAdminChanged"
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "openzeppelin::introspection::src5::SRC5Component::Event",
+    "type": "event",
+    "variants": []
+  },
+  {
+    "kind": "struct",
+    "name": "openzeppelin::upgrades::upgradeable::UpgradeableComponent::Upgraded",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "openzeppelin::upgrades::upgradeable::UpgradeableComponent::Event",
+    "type": "event",
+    "variants": [
+      {
+        "kind": "nested",
+        "name": "Upgraded",
+        "type": "openzeppelin::upgrades::upgradeable::UpgradeableComponent::Upgraded"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::bridge::asset_bridge::AssetBridgeComponent::BridgeRegistered",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "bridge_identifier",
+        "type": "core::integer::u8"
+      },
+      {
+        "kind": "data",
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "bridge",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "apy::contracts::bridge::asset_bridge::AssetBridgeComponent::Event",
+    "type": "event",
+    "variants": [
+      {
+        "kind": "nested",
+        "name": "BridgeRegistered",
+        "type": "apy::contracts::bridge::asset_bridge::AssetBridgeComponent::BridgeRegistered"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::FeesRecipientUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "new_fees_recipient",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::StrategyRegistered",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "token",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "underlying",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "fees",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "tvl_limit",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::TvlLimitUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "new_tvl_limit",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::FeesUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "new_fees",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "new_instant_withdrawal_fees",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::InstantWithdrawalLimitUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "new_instant_withdrawal_limit",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::DustLimitUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "new_dust_limit",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::Deposit",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "caller",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "receiver",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "assets",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "shares",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "current_reserves",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::RequestWithdrawal",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "caller",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "receiver",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "owner",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "assets",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "shares",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "batch_id",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::InstantWithdrawal",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "caller",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "receiver",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "owner",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "shares",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "assets",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "current_reserves",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::ClaimWithdrawal",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "vault",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "user",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "batch_id",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "underlying_amount",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::VaultClassHashUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "new_vault_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::TokenClassHashUpdated",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "new_token_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::FundsDepositedToL1",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "time",
+        "type": "core::integer::u64"
+      },
+      {
+        "kind": "data",
+        "name": "caller",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "bridge_identifier",
+        "type": "core::integer::u8"
+      },
+      {
+        "kind": "data",
+        "name": "asset_bridge",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "amount",
+        "type": "core::integer::u256"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::UnsafeFundsDepositedToL1",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "time",
+        "type": "core::integer::u64"
+      },
+      {
+        "kind": "data",
+        "name": "caller",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "bridge_identifier",
+        "type": "core::integer::u8"
+      },
+      {
+        "kind": "data",
+        "name": "asset_bridge",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "amount",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "previous_tx_hash",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "kind": "struct",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::FundsReceived",
+    "type": "event",
+    "members": [
+      {
+        "kind": "data",
+        "name": "time",
+        "type": "core::integer::u64"
+      },
+      {
+        "kind": "data",
+        "name": "amount",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "chain_id",
+        "type": "core::integer::u32"
+      },
+      {
+        "kind": "data",
+        "name": "strategy",
+        "type": "core::felt252"
+      },
+      {
+        "kind": "data",
+        "name": "asset",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "kind": "data",
+        "name": "batch_id",
+        "type": "core::integer::u256"
+      },
+      {
+        "kind": "data",
+        "name": "despositor",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "apy::contracts::vault_factory::vault_factory::VaultFactory::Event",
+    "type": "event",
+    "variants": [
+      {
+        "kind": "flat",
+        "name": "AccessControlEvent",
+        "type": "openzeppelin::access::accesscontrol::accesscontrol::AccessControlComponent::Event"
+      },
+      {
+        "kind": "flat",
+        "name": "SRC5Event",
+        "type": "openzeppelin::introspection::src5::SRC5Component::Event"
+      },
+      {
+        "kind": "flat",
+        "name": "UpgradeableEvent",
+        "type": "openzeppelin::upgrades::upgradeable::UpgradeableComponent::Event"
+      },
+      {
+        "kind": "flat",
+        "name": "AssetBridgeEvent",
+        "type": "apy::contracts::bridge::asset_bridge::AssetBridgeComponent::Event"
+      },
+      {
+        "kind": "nested",
+        "name": "FeesRecipientUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::FeesRecipientUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "StrategyRegistered",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::StrategyRegistered"
+      },
+      {
+        "kind": "nested",
+        "name": "TvlLimitUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::TvlLimitUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "FeesUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::FeesUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "InstantWithdrawalLimitUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::InstantWithdrawalLimitUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "DustLimitUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::DustLimitUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "Deposit",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::Deposit"
+      },
+      {
+        "kind": "nested",
+        "name": "RequestWithdrawal",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::RequestWithdrawal"
+      },
+      {
+        "kind": "nested",
+        "name": "InstantWithdrawal",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::InstantWithdrawal"
+      },
+      {
+        "kind": "nested",
+        "name": "ClaimWithdrawal",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::ClaimWithdrawal"
+      },
+      {
+        "kind": "nested",
+        "name": "VaultClassHashUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::VaultClassHashUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "TokenClassHashUpdated",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::TokenClassHashUpdated"
+      },
+      {
+        "kind": "nested",
+        "name": "FundsDepositedToL1",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::FundsDepositedToL1"
+      },
+      {
+        "kind": "nested",
+        "name": "UnsafeFundsDepositedToL1",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::UnsafeFundsDepositedToL1"
+      },
+      {
+        "kind": "nested",
+        "name": "FundsReceived",
+        "type": "apy::contracts::vault_factory::vault_factory::VaultFactory::FundsReceived"
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum FUNDS_STATUS {
+  L2VAULT // user funds on L2 strategy vault
+  BRIDGE_INITIATED // Funds are being transferred between layers
+  BRIDGE_FAILED // Bridge transfer failed -> requires manual execution
+  L1VAULT // user funds are claimed on L1 EOA
+  DEPOSITED_ON_L1_STRATEGY // user funds deposited on L1 strategy
+  WITHDRAWAL_CLAIM_FAILED // user withdrawal failed -> requires manual execution
+  WITHDRAWAL_COMPLETED // user withdrawal completed
+}
+
+enum SPEND_TYPE {
+  DEPOSIT
+  WITHDRAWAL
+  INSTANT_WITHDRAWAL
+}
+
+// l2DepositWithdrawEventsLedger
+// =============================
+// Keeps tracks of all the user investments on L2 dapp
+
+model l2DepositWithdrawEventsLedger {
+  id                   Int          @unique @default(autoincrement())
+  chainId              String
+  userAddress          String // user address that interacted with L2 dapp
+  assets               String
+  shares               String
+  l2tokenAddress       String
+  l1tokenAddress       String
+  strategyAddress      String
+  strategyVaultAddress String
+  receiverAddress      String
+  strategyName         String
+  batchId              Int
+  spendType            SPEND_TYPE
+  fundStatus           FUNDS_STATUS
+
+  blockNumber    Int
+  txIndex        Int
+  txHash         String
+  eventIndex     Int
+  eventTimestamp String
+  createdon      DateTime? @default(now()) @db.Timestamp(6)
+  updatedon      DateTime? @updatedAt @db.Timestamp(6)
+
+  @@unique([blockNumber, txIndex, eventIndex])
+}
+
+// l1StrategyLedger
+// ================
+// Keeps tracks of all the APY investments on L1 DAPP.
+model l1StrategyLedger {
+  id                   Int        @unique @default(autoincrement())
+  assets               String
+  shares               String // yeild for the investment
+  l1tokenAddress       String
+  strategyAddress      String
+  strategyVaultAddress String
+  dappAddress          String
+  batchId              Int // L2 batch ID (We can see all L2UserStakingStatus with the help of batch ID)
+  spendType            SPEND_TYPE
+
+  blockNumber Int // L1(Ethereum) block
+  createdon   DateTime? @default(now()) @db.Timestamp(6)
+  updatedon   DateTime? @updatedAt @db.Timestamp(6)
+
+  @@unique([batchId, blockNumber])
+}
+
+// l2tol1DepositBatch
+// ==================
+// Keeps tracks of total funds batched from each token strategy during deposits from L2 -> L1
+model l2tol1DepositBatch {
+  id              Int          @unique @default(autoincrement())
+  assets          String
+  assetName       String
+  l1tokenAddress  String
+  l2tokenAddress  String
+  l1BridgeAddress String
+  batchId         Int
+  blockNumber     Int
+  txnHash         String
+  fundStatus      FUNDS_STATUS
+  createdon       DateTime?    @default(now()) @db.Timestamp(6)
+  updatedon       DateTime?    @updatedAt @db.Timestamp(6)
+
+  @@unique([batchId, txnHash, blockNumber])
+}
+
+// l1tol2WithdrawBatch
+// ===================
+// Keeps tracks of total funds batched from each token strategy during withdrawals from L1 -> L2
+model l1tol2WithdrawBatch {
+  id              Int          @unique @default(autoincrement())
+  assets          String
+  assetName       String
+  strategyAddress String
+  l1tokenAddress  String
+  l2tokenAddress  String
+  l2BridgeAddress String
+  batchId         Int
+  blockNumber     Int
+  txnHash         String
+  fundStatus      FUNDS_STATUS
+  createdon       DateTime?    @default(now()) @db.Timestamp(6)
+  updatedon       DateTime?    @updatedAt @db.Timestamp(6)
+
+  @@unique([batchId, strategyAddress])
+}
